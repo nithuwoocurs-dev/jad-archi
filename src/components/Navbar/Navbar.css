@@ -1,0 +1,133 @@
+/* ===== Navbar Container ===== */
+.custom-navbar {
+  background-color: #fafafa;
+  border: 1px solid #000;
+  border-radius: 50px;
+  width: 90%;
+  margin: 20px auto;
+  padding: 10px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* ===== Inner Layout ===== */
+.inner-navbar {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== Logo ===== */
+.navbar-logo {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ===== Navigation Links ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  transition: all 0.3s ease;
+}
+
+/* ===== Nav Items ===== */
+.nav-item {
+  position: relative;
+  text-decoration: none;
+  color: #1e1e1e;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+/* ===== Underline Animation (center-outwards) ===== */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f5b041, #ff7f50);
+  transition: width 0.3s ease;
+}
+
+/* Hover Effect */
+.nav-item:hover {
+  color: #f5b041;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* ===== Active Link ===== */
+.nav-item.active {
+  color: #000;
+}
+
+.nav-item.active::after {
+  width: 100%;
+  background: linear-gradient(90deg, #000, #333);
+}
+
+/* ===== Toggle Button (for small screens) ===== */
+.navbar-toggler {
+  background: transparent;
+  border: none;
+  outline: none;
+  display: none;
+}
+
+/* ===== Responsive (Mobile) View ===== */
+@media (max-width: 991px) {
+  .inner-navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar-toggler {
+    display: block;
+  }
+
+  /* Hide nav links by default on mobile */
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    gap: 20px;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  /* Show when toggled */
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-item {
+    font-size: 0.95rem;
+  }
+
+  .navbar-logo {
+    height: 55px;
+  }
+}
+
+/* ===== Fade Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
